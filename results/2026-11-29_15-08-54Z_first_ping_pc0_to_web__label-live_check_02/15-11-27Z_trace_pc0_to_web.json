@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "d4ebce76b67b4fc19a2668d3eb80a1f5",
+  "started_at_utc": "2026-11-29T15:11:27.289699+00:00",
+  "test": "trace",
+  "source": "pc0",
+  "destination": "web",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.4",
+  "parameters": {
+    "max_hops": 8,
+    "probes_per_hop": 1,
+    "wait_seconds": 1,
+    "method": "icmp",
+    "numeric": true
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": [
+      "r0-r1"
+    ]
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "reached_destination": true,
+    "hop_count": 4,
+    "hops": [
+      {
+        "ttl": 1,
+        "ip": "10.10.10.10",
+        "rtt_ms": 3.411,
+        "timed_out": false,
+        "annotations": []
+      },
+      {
+        "ttl": 2,
+        "ip": "10.255.0.2",
+        "rtt_ms": 59.914,
+        "timed_out": false,
+        "annotations": []
+      },
+      {
+        "ttl": 3,
+        "ip": "10.255.0.9",
+        "rtt_ms": 106.859,
+        "timed_out": false,
+        "annotations": []
+      },
+      {
+        "ttl": 4,
+        "ip": "10.10.30.4",
+        "rtt_ms": 106.846,
+        "timed_out": false,
+        "annotations": []
+      }
+    ]
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "traceroute",
+          "-4",
+          "-n",
+          "-I",
+          "-m",
+          "8",
+          "-w",
+          "1",
+          "-q",
+          "1",
+          "10.10.30.4"
+        ],
+        "returncode": 0,
+        "stdout": "traceroute to 10.10.30.4 (10.10.30.4), 8 hops max, 60 byte packets\n 1  10.10.10.10  3.411 ms\n 2  10.255.0.2  59.914 ms\n 3  10.255.0.9  106.859 ms\n 4  10.10.30.4  106.846 ms\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ]
+  },
+  "elapsed_seconds": 0.127006
+}

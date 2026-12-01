@@ -1,0 +1,6 @@
+test,source,destination,port,operation,status,service_time_ms,dns_answer,smtp_data_accepted,http_status,http_headers_ms,response_bytes,ftp_completion,ftp_transfer_ms,database_row,simulated_processing_ms,error,started_at_utc,service_suite_id,json_file
+dns,pc0,dns,53,A web.lab.,success,51.745,10.10.30.4,,,,,,,,,,2026-11-29T15:13:05.587461+00:00,0825f878b5f54f23bb0ccb7beca111b1,15-13-05Z_dns_pc0_to_dns.json
+smtp,pc0,mail,25,Send one local test message,success,154.649,,True,,,,,,,,,2026-11-29T15:13:08.672550+00:00,0825f878b5f54f23bb0ccb7beca111b1,15-13-08Z_smtp_pc0_to_mail.json
+http,pc0,web,80,GET /index.html,success,61.069,,,200,60.965,68,,,,,,2026-11-29T15:13:09.980471+00:00,0825f878b5f54f23bb0ccb7beca111b1,15-13-09Z_http_pc0_to_web.json
+ftp,pc0,ftp,21,Anonymous RETR file.bin (5 MiB),success,2536.503,,,,,5242880,226,2464.646,,,,2026-11-29T15:13:10.751528+00:00,0825f878b5f54f23bb0ccb7beca111b1,15-13-10Z_ftp_pc0_to_ftp.json
+db,pc0,db,3306,SELECT 1 over a lab TCP service,success,123.186,,,,,,,,ROW 1,2,,2026-11-29T15:13:14.452479+00:00,0825f878b5f54f23bb0ccb7beca111b1,15-13-14Z_db_pc0_to_db.json

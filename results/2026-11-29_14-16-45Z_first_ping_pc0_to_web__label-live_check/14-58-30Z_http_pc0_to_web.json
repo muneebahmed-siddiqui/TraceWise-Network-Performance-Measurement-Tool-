@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "6d485a79a5f54915a6f9c4b2edaa7e55",
+  "started_at_utc": "2026-11-29T14:58:30.974388+00:00",
+  "test": "http",
+  "source": "pc0",
+  "destination": "web",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.4",
+  "parameters": {
+    "port": 80,
+    "operation": "GET /index.html",
+    "timing": "Inside the source process, from request or connect to verified response",
+    "service_suite_id": "b5c63c78fdef4beaaf71f9b97dcbcc6f"
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "http_status": 200,
+    "response_bytes": 68,
+    "http_headers_ms": 72.946,
+    "service_time_ms": 73.0
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :80"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :80"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :80"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :80"
+        ],
+        "returncode": 0,
+        "stdout": "LISTEN 0      5      10.10.30.4:80 0.0.0.0:*\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python",
+          "/home/kali/Desktop/NPS-Project/service_probes.py",
+          "probe",
+          "http",
+          "10.10.30.4",
+          "80"
+        ],
+        "returncode": 0,
+        "stdout": "{\"http_status\": 200, \"response_bytes\": 68, \"http_headers_ms\": 72.946, \"service_time_ms\": 73.0}\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "server_argv": [
+      "/usr/bin/python",
+      "/home/kali/Desktop/NPS-Project/service_probes.py",
+      "serve",
+      "http",
+      "10.10.30.4",
+      "80",
+      "/tmp/tracewise-service-el8fjnx9"
+    ],
+    "server_log": "10.10.10.1 - - [29/Nov/2026 09:58:31] \"GET /index.html HTTP/1.1\" 200 -\n"
+  },
+  "elapsed_seconds": 0.522828
+}

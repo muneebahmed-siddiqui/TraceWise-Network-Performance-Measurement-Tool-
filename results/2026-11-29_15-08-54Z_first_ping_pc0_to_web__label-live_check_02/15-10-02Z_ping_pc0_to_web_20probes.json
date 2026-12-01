@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "id": "a5262ddc71d34d948b0005673a409268",
+  "started_at_utc": "2026-11-29T15:10:02.395264+00:00",
+  "test": "ping",
+  "source": "pc0",
+  "destination": "web",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.4",
+  "parameters": {
+    "count": 20,
+    "interval_seconds": 0.2,
+    "payload_bytes": 56,
+    "reply_timeout_seconds": 2
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "packets_sent": 20,
+    "packets_received": 20,
+    "loss_percent": 0.0,
+    "rtt_min_ms": 11.095,
+    "rtt_avg_ms": 15.738,
+    "rtt_max_ms": 46.642,
+    "rtt_mdev_ms": 7.724
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ping",
+          "-4",
+          "-n",
+          "-c",
+          "20",
+          "-i",
+          "0.2",
+          "-s",
+          "56",
+          "-W",
+          "2",
+          "10.10.30.4"
+        ],
+        "returncode": 0,
+        "stdout": "PING 10.10.30.4 (10.10.30.4) 56(84) bytes of data.\n64 bytes from 10.10.30.4: icmp_seq=1 ttl=62 time=46.6 ms\n64 bytes from 10.10.30.4: icmp_seq=2 ttl=62 time=11.9 ms\n64 bytes from 10.10.30.4: icmp_seq=3 ttl=62 time=13.9 ms\n64 bytes from 10.10.30.4: icmp_seq=4 ttl=62 time=12.6 ms\n64 bytes from 10.10.30.4: icmp_seq=5 ttl=62 time=19.9 ms\n64 bytes from 10.10.30.4: icmp_seq=6 ttl=62 time=13.2 ms\n64 bytes from 10.10.30.4: icmp_seq=7 ttl=62 time=13.2 ms\n64 bytes from 10.10.30.4: icmp_seq=8 ttl=62 time=12.7 ms\n64 bytes from 10.10.30.4: icmp_seq=9 ttl=62 time=16.3 ms\n64 bytes from 10.10.30.4: icmp_seq=10 ttl=62 time=13.3 ms\n64 bytes from 10.10.30.4: icmp_seq=11 ttl=62 time=23.0 ms\n64 bytes from 10.10.30.4: icmp_seq=12 ttl=62 time=15.8 ms\n64 bytes from 10.10.30.4: icmp_seq=13 ttl=62 time=12.3 ms\n64 bytes from 10.10.30.4: icmp_seq=14 ttl=62 time=12.6 ms\n64 bytes from 10.10.30.4: icmp_seq=15 ttl=62 time=11.4 ms\n64 bytes from 10.10.30.4: icmp_seq=16 ttl=62 time=12.4 ms\n64 bytes from 10.10.30.4: icmp_seq=17 ttl=62 time=11.7 ms\n64 bytes from 10.10.30.4: icmp_seq=18 ttl=62 time=11.1 ms\n64 bytes from 10.10.30.4: icmp_seq=19 ttl=62 time=12.0 ms\n64 bytes from 10.10.30.4: icmp_seq=20 ttl=62 time=18.8 ms\n\n--- 10.10.30.4 ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss, time 4272ms\nrtt min/avg/max/mdev = 11.095/15.738/46.642/7.724 ms\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ]
+  },
+  "elapsed_seconds": 4.32459,
+  "packet_capture": {
+    "files": [
+      {
+        "interface": "pc0-eth0",
+        "pcap": "15-10-02Z_capture_ping_pc0_to_web_on_pc0.pcap",
+        "packets_captured": 40,
+        "packets_received_by_filter": 40,
+        "immediate_mode": true,
+        "log": "15-10-02Z_capture_ping_pc0_to_web_on_pc0.tcpdump.log",
+        "kernel_drops": 0,
+        "early_exit": false,
+        "forced_stop": false,
+        "returncode": 0
+      }
+    ],
+    "filter": "host 10.10.10.1 and host 10.10.30.4 and icmp",
+    "note": "Endpoint captures; PCAP byte rate is not automatically equivalent to iPerf application goodput."
+  },
+  "capture_validation": {
+    "status": "pass",
+    "method": "Source-interface request/reply timestamps matched by ICMP identifier and sequence",
+    "capture_metrics": {
+      "packets_sent": 20,
+      "packets_received": 20,
+      "loss_percent": 0.0,
+      "rtt_min_ms": 11.069,
+      "rtt_avg_ms": 15.169550000000001,
+      "rtt_max_ms": 36.038,
+      "duplicate_replies": 0
+    },
+    "counts_match": true,
+    "average_rtt_difference_ms": 0.5684499999999986,
+    "rtt_tolerance_ms": 2.0,
+    "notes": [
+      "Capture RTT and ping RTT use different timestamp points; 2 ms is a comparison tolerance, not an accuracy guarantee."
+    ]
+  }
+}

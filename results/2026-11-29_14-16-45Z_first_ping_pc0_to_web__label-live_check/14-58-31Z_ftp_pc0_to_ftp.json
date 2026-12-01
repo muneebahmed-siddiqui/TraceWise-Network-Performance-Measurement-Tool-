@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "84bc44cff296491ba6229d76605b19f2",
+  "started_at_utc": "2026-11-29T14:58:31.499523+00:00",
+  "test": "ftp",
+  "source": "pc0",
+  "destination": "ftp",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.5",
+  "parameters": {
+    "port": 21,
+    "operation": "Anonymous RETR file.bin (5 MiB)",
+    "timing": "Inside the source process, from request or connect to verified response",
+    "service_suite_id": "b5c63c78fdef4beaaf71f9b97dcbcc6f"
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "response_bytes": 5242880,
+    "ftp_completion": "226",
+    "ftp_transfer_ms": 2419.964,
+    "service_time_ms": 2514.602
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :21"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :21"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :21"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :21"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :21"
+        ],
+        "returncode": 0,
+        "stdout": "LISTEN 0      100    10.10.30.5:21 0.0.0.0:*\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python",
+          "/home/kali/Desktop/NPS-Project/service_probes.py",
+          "probe",
+          "ftp",
+          "10.10.30.5",
+          "21"
+        ],
+        "returncode": 0,
+        "stdout": "{\"response_bytes\": 5242880, \"ftp_completion\": \"226\", \"ftp_transfer_ms\": 2419.964, \"service_time_ms\": 2514.602}\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "server_argv": [
+      "/usr/bin/python",
+      "/home/kali/Desktop/NPS-Project/service_probes.py",
+      "serve",
+      "ftp",
+      "10.10.30.5",
+      "21",
+      "/tmp/tracewise-service-bp7jh9k5"
+    ],
+    "server_log": "[I 2026-11-29 09:58:31] concurrency model: async\n[I 2026-11-29 09:58:31] masquerade (NAT) address: None\n[I 2026-11-29 09:58:31] passive ports: None\n[I 2026-11-29 09:58:31] >>> starting FTP server on 10.10.30.5:21, pid=35521 <<<\n[I 2026-11-29 09:58:32] 10.10.10.1:49164-[] FTP session opened (connect)\n[I 2026-11-29 09:58:32] 10.10.10.1:49164-[anonymous] USER 'anonymous' logged in.\n[I 2026-11-29 09:58:34] 10.10.10.1:49164-[anonymous] RETR /tmp/tracewise-service-bp7jh9k5/file.bin completed=1 bytes=5242880 seconds=1.699\n[I 2026-11-29 09:58:34] 10.10.10.1:49164-[anonymous] FTP session closed (disconnect).\n"
+  },
+  "elapsed_seconds": 3.386673
+}

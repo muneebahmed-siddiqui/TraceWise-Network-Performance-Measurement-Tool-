@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "ab6364e755134daca29d7ba808304316",
+  "started_at_utc": "2026-11-29T15:13:05.587461+00:00",
+  "test": "dns",
+  "source": "pc0",
+  "destination": "dns",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.2",
+  "parameters": {
+    "port": 53,
+    "operation": "A web.lab.",
+    "timing": "Inside the source process, from request or connect to verified response",
+    "service_suite_id": "0825f878b5f54f23bb0ccb7beca111b1"
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "dns_name": "web.lab.",
+    "dns_answer": "10.10.30.4",
+    "service_time_ms": 51.745
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-lun",
+          "sport = :53"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-lun",
+          "sport = :53"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-lun",
+          "sport = :53"
+        ],
+        "returncode": 0,
+        "stdout": "UNCONN 0      0      10.10.30.2:53 0.0.0.0:*\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python",
+          "/home/kali/Desktop/NPS-Project/service_probes.py",
+          "probe",
+          "dns",
+          "10.10.30.2",
+          "53"
+        ],
+        "returncode": 0,
+        "stdout": "{\"dns_name\": \"web.lab.\", \"dns_answer\": \"10.10.30.4\", \"service_time_ms\": 51.745}\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "server_argv": [
+      "dnsmasq",
+      "--keep-in-foreground",
+      "--conf-file=/dev/null",
+      "--no-resolv",
+      "--no-hosts",
+      "--local=/lab/",
+      "--bind-interfaces",
+      "--pid-file=",
+      "--log-facility=-",
+      "--listen-address=10.10.30.2",
+      "--port=53",
+      "--host-record=dns.lab,10.10.30.2",
+      "--host-record=mail.lab,10.10.30.3",
+      "--host-record=web.lab,10.10.30.4",
+      "--host-record=ftp.lab,10.10.30.5",
+      "--host-record=db.lab,10.10.30.6",
+      "--host-record=backup.lab,10.10.30.7"
+    ],
+    "server_log": "dnsmasq[44926]: started, version 2.91 cachesize 150\ndnsmasq[44926]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile\ndnsmasq[44926]: warning: no upstream servers configured\ndnsmasq[44926]: using only locally-known addresses for lab\ndnsmasq[44926]: cleared cache\ndnsmasq[44926]: exiting on receipt of SIGTERM\n"
+  },
+  "elapsed_seconds": 3.083566
+}

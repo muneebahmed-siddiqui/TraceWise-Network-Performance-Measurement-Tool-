@@ -1,0 +1,4 @@
+tcpdump: listening on pc0-eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+16159 packets captured
+16173 packets received by filter
+14 packets dropped by kernel

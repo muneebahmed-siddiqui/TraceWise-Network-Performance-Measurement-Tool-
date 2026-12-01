@@ -1,0 +1,8 @@
+{
+  "created_at_utc": "2026-11-29T15:08:54.220678+00:00",
+  "session_label": "live_check_02",
+  "filename_timezone": "UTC",
+  "summary_csv": "measurements_summary.csv",
+  "interface": "flask",
+  "iperf3_version": "iperf 3.22 (cJSON 1.7.15)\nLinux kali 6.16.8+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.16.8-1kali1 (2025-09-24) x86_64\nOptional features available: CPU affinity setting, IPv6 flow label, SCTP, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, authentication, bind to device, support IPv4 don't fragment, POSIX threads, GSO/GRO support"
+}

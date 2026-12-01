@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "id": "d6c9c65500a848838c20b86bbd283731",
+  "started_at_utc": "2026-11-29T14:58:29.915271+00:00",
+  "test": "smtp",
+  "source": "pc0",
+  "destination": "mail",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.3",
+  "parameters": {
+    "port": 25,
+    "operation": "Send one local test message",
+    "timing": "Inside the source process, from request or connect to verified response",
+    "service_suite_id": "b5c63c78fdef4beaaf71f9b97dcbcc6f"
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "smtp_recipient": "inbox@mail.lab",
+    "smtp_data_accepted": true,
+    "service_time_ms": 161.254
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :25"
+        ],
+        "returncode": 0,
+        "stdout": "LISTEN 0      100    10.10.30.3:25 0.0.0.0:*\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python",
+          "/home/kali/Desktop/NPS-Project/service_probes.py",
+          "probe",
+          "smtp",
+          "10.10.30.3",
+          "25"
+        ],
+        "returncode": 0,
+        "stdout": "{\"smtp_recipient\": \"inbox@mail.lab\", \"smtp_data_accepted\": true, \"service_time_ms\": 161.254}\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "server_argv": [
+      "/usr/bin/python",
+      "/home/kali/Desktop/NPS-Project/service_probes.py",
+      "serve",
+      "smtp",
+      "10.10.30.3",
+      "25",
+      "/tmp/tracewise-service-rpbjpq98"
+    ],
+    "server_log": ""
+  },
+  "elapsed_seconds": 1.057523
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "5302c02137c846c5927f5e56e3e0c41a",
+  "started_at_utc": "2026-11-29T14:45:47.335834+00:00",
+  "test": "trace",
+  "source": "pc0",
+  "destination": "web",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.4",
+  "parameters": {
+    "max_hops": 8,
+    "probes_per_hop": 1,
+    "wait_seconds": 1,
+    "method": "icmp",
+    "numeric": true
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "reached_destination": true,
+    "hop_count": 3,
+    "hops": [
+      {
+        "ttl": 1,
+        "ip": "10.10.10.10",
+        "rtt_ms": 9.095,
+        "timed_out": false,
+        "annotations": []
+      },
+      {
+        "ttl": 2,
+        "ip": "10.255.0.6",
+        "rtt_ms": 26.773,
+        "timed_out": false,
+        "annotations": []
+      },
+      {
+        "ttl": 3,
+        "ip": "10.10.30.4",
+        "rtt_ms": 27.897,
+        "timed_out": false,
+        "annotations": []
+      }
+    ]
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "traceroute",
+          "-4",
+          "-n",
+          "-I",
+          "-m",
+          "8",
+          "-w",
+          "1",
+          "-q",
+          "1",
+          "10.10.30.4"
+        ],
+        "returncode": 0,
+        "stdout": "traceroute to 10.10.30.4 (10.10.30.4), 8 hops max, 60 byte packets\n 1  10.10.10.10  9.095 ms\n 2  10.255.0.6  26.773 ms\n 3  10.10.30.4  27.897 ms\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ]
+  },
+  "elapsed_seconds": 0.037762
+}

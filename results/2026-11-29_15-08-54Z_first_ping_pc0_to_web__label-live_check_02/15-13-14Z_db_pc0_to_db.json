@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "e88dc81e15814023860c97ecd4f8aa3a",
+  "started_at_utc": "2026-11-29T15:13:14.452479+00:00",
+  "test": "db",
+  "source": "pc0",
+  "destination": "db",
+  "source_ip": "10.10.10.1",
+  "destination_ip": "10.10.30.6",
+  "parameters": {
+    "port": 3306,
+    "operation": "SELECT 1 over a lab TCP service",
+    "timing": "Inside the source process, from request or connect to verified response",
+    "service_suite_id": "0825f878b5f54f23bb0ccb7beca111b1"
+  },
+  "network": {
+    "wan": {
+      "r0-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      },
+      "r0-r1": {
+        "bw": 20.0,
+        "delay_ms": 5.0,
+        "loss": 0.0
+      },
+      "r1-r2": {
+        "bw": 10.0,
+        "delay_ms": 10.0,
+        "loss": 0.0
+      }
+    },
+    "shaping_policy": {
+      "scheduler": "htb",
+      "burst": "64k",
+      "cburst": "64k",
+      "max_queue_packets": 1000,
+      "scope": "all_wan_links_both_directions"
+    },
+    "down_links": []
+  },
+  "status": "success",
+  "error": null,
+  "metrics": {
+    "database_row": "ROW 1",
+    "simulated_processing_ms": 2,
+    "service_time_ms": 123.186
+  },
+  "raw": {
+    "commands": [
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :3306"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :3306"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :3306"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "ss",
+          "-H",
+          "-ltn",
+          "sport = :3306"
+        ],
+        "returncode": 0,
+        "stdout": "LISTEN 0      5      10.10.30.6:3306 0.0.0.0:*\n",
+        "stderr": "",
+        "timed_out": false
+      },
+      {
+        "argv": [
+          "/usr/bin/python",
+          "/home/kali/Desktop/NPS-Project/service_probes.py",
+          "probe",
+          "db",
+          "10.10.30.6",
+          "3306"
+        ],
+        "returncode": 0,
+        "stdout": "{\"database_row\": \"ROW 1\", \"simulated_processing_ms\": 2, \"service_time_ms\": 123.186}\n",
+        "stderr": "",
+        "timed_out": false
+      }
+    ],
+    "server_argv": [
+      "/usr/bin/python",
+      "/home/kali/Desktop/NPS-Project/service_probes.py",
+      "serve",
+      "db",
+      "10.10.30.6",
+      "3306",
+      "/tmp/tracewise-service-_s5q1qe2"
+    ],
+    "server_log": ""
+  },
+  "elapsed_seconds": 0.898764
+}
